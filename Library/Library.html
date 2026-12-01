@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Library</title>
+    <link rel="stylesheet" href="Library.CSS">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 Book Library</h1>
+
+        <form class="book-form">
+            <input type="text" class="title" placeholder="Book Title" required>
+            <input type="text" class="author" placeholder="Author" required>
+
+            <select class="status">
+                <option value="Want To Read">Want To Read</option>
+                <option value="Reading">Reading</option>
+                <option value="Finished">Finished</option>
+            </select>
+
+            <button type="submit" class="submit-btn">Add Book</button>
+            <button type="button" class="cancel-btn  hidden">Cancel</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="book-list"></tbody>
+
+        </table>
+
+    </div>
+
+
+    <script src="Library.JS"></script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System</title>
+    <link rel="stylesheet" href="Billing System.CSS">
+</head>
+
+<body>
+
+    <div class="bill">
+        <h1> Billing System 🧾</h1>
+    </div>
+
+    <div class="container">
+        <h4 class="customer details">Customer Details</h4>
+        <form class="userinput">
+            <input type="text" class="nameinput" placeholder="Name" required>
+            <input type="text" class="addressinput" placeholder="Address" required>
+            <input type="text" class="numberinput" placeholder="Phone Number" required>
+            <input type="text" class="mallinput" placeholder="Shopping Mall" required>
+            <select class="statusinput" aria-placeholder="Gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Others">Others</option>
+            </select>
+            <select class="payment">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+            </select>
+            <button class="add-btn">Add</button>
+            <button type="button" class="cancel-btn  hidden">Cancel</button>
+        </form>
+    </div>
+
+
+    <div class="box">
+        <h4 class="item details">Items Details</h4>
+        <form class="input">
+            <input type="text" class="items" placeholder="Items" required>
+            <input type="number" class="quantity" placeholder="Quantity" min="1" required>
+            <input type="number" class="price" placeholder="Price" min="0" step="0.01" required>
+            <input type="number" class="tax" placeholder="Tax(%)" min="0" step="0.01" required>
+            <input type="date" class="date" placeholder="Date" required>
+            <button class="submit-btn">Add</button>
+            <button type="button" class="deny-btn  hidden">Cancel</button>
+        </form>
+    </div>
+
+    <div class="storage">
+        <h4 class="bill details">Bill Details</h4>
+        <table class="customer" id="customertable">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Phone Number</th>
+                <th>Shopping Mall</th>
+                <th>Gender</th>
+                <th>Payment-Method</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <table class="grocery" id="grocerytable">
+
+            <thead>
+            <tr>
+                <th>Items</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Tax</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Actions</th>
+
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+<div class="action-buttons">
+    <button class="save-btn">Save Record</button>
+    <button class="record-btn">View Record</button>
+</div>
+
+    <script src="Billing System.JS"></script>
+
+</body>
+
+</html>

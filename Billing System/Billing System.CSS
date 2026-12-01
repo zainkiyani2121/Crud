@@ -1,0 +1,391 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --bg: #36454F;
+    --card: #D3D3D3;
+    --accent: skyblue;
+    --accent-dark: #1b7fa8;
+    --text: #1a1a1a;
+    --border: #cfd8dc;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    min-height: 100vh;
+    padding: 20px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px 25px;
+}
+
+/* Heading (div.bill only, so the h4.bill in Bill Details is not affected) */
+div.bill {
+    flex: 0 0 100%;
+}
+
+h1 {
+    text-align: center;
+    color: var(--accent);
+    font-size: 36px;
+}
+
+/* Cards */
+.container,
+.box,
+.storage {
+    background: var(--card);
+    padding: 18px 20px;
+    border-radius: 20px;
+}
+
+.container,
+.box {
+    flex: 1 1 380px;
+    max-width: 560px;
+}
+
+/* Bill Details: scrolls both ways, height adapts to the screen */
+.storage {
+    flex: 0 0 100%;
+    max-width: 1145px;
+    max-height: calc(100vh - 470px);
+    min-height: 200px;
+    overflow-x: auto;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-dark) #eceff1;
+}
+
+.storage::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.storage::-webkit-scrollbar-track {
+    background: #eceff1;
+    border-radius: 10px;
+}
+
+.storage::-webkit-scrollbar-thumb {
+    background: var(--accent-dark);
+    border-radius: 10px;
+}
+
+.storage::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Section headings */
+.details {
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--accent);
+}
+
+/* Forms: two columns to save vertical space */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Date and button take the full row */
+form .date,
+form .add-btn {
+    grid-column: 1 / -1;
+}
+
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background-color: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent-dark);
+}
+
+/* Gender and Payment dropdowns */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231b7fa8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+select:hover {
+    border-color: var(--accent);
+}
+
+select:focus {
+    box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.45);
+}
+
+select option {
+    color: var(--text);
+    background: #fff;
+    padding: 8px;
+}
+
+/* Buttons */
+.add-btn {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.add-btn:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+.add-btn:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 2px;
+}
+
+
+.submit-btn {
+    width:100%;
+    padding: 10px 50px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+.submit-btn:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 2px;
+}
+.submit-btn{
+    grid-column:1/-1;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    background: var(--accent);
+    color: var(--text);
+}
+
+/* Space between the customer table and the grocery table */
+.storage table+table {
+    margin-top: 18px;
+}
+
+/* Edit / Delete buttons */
+.edit-btn,
+.delete-btn {
+    padding: 5px 9px;
+    margin-right: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: var(--accent);
+    color: var(--text);
+}
+
+.delete-btn {
+    background: #e57373;
+    color: #fff;
+}
+
+/* Cancel button (shown only while editing) */
+.cancel-btn,
+.deny-btn{
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: #e57373;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.cancel-btn:hover,
+.deny-btn:hover {
+    background: #c62828;
+}
+
+.cancel-btn:active,
+.deny-btn:active {
+    transform: scale(0.98);
+}
+
+.cancel-btn:focus-visible,
+.deny-btn:focus-visible{
+    outline: 3px solid #c62828;
+    outline-offset: 2px;
+}
+
+/* Cancel takes the full row, like the Add button */
+form .cancel-btn,
+form .deny-btn {
+    grid-column: 1 / -1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .details {
+        font-size: 18px;
+    }
+
+    body {
+        padding: 15px 12px;
+    }
+
+    /* Single column on small screens */
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .storage {
+        max-height: 380px;
+    }
+}
+
+/* View Record button */
+.record-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.record-btn:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.record-btn:active {
+    transform: scale(0.98);
+}
+
+.record-btn:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 2px;
+}
+
+
+/* Save Record Button*/
+
+.save-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.save-btn:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.save-btn:active {
+    transform: scale(0.98);
+}
+
+.save-btn:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 2px;
+}
+/* Save and View Record Button*/
+.action-buttons {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
